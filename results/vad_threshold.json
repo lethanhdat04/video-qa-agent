@@ -1,0 +1,22 @@
+[
+ {
+  "vad_threshold": 0.5,
+  "wer": 35.2,
+  "recovered": "0/5",
+  "lines": []
+ },
+ {
+  "vad_threshold": 0.3,
+  "wer": 32.8,
+  "recovered": "0/5",
+  "lines": []
+ },
+ {
+  "vad_threshold": 0.15,
+  "wer": 26.6,
+  "recovered": "1/5",
+  "lines": [
+   "lesson"
+  ]
+ }
+]

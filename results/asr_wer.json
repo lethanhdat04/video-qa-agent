@@ -1,0 +1,8 @@
+{
+ "model": "large-v3-turbo",
+ "ref_words": 335,
+ "hyp_words": 332,
+ "wer": 26.3,
+ "asr_seconds": 70.0,
+ "video_seconds": 734.17
+}

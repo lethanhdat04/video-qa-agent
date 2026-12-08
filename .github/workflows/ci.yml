@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt ruff
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests (fake models and a fake LLM, no API key or video needed)
+        run: python -m pytest -q
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t video-qa .
+      - name: Smoke test the web API
+        run: |
+          docker run -d --name vqa -p 8000:8000 video-qa
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:8000/api/videos; then exit 0; fi
+            sleep 2
+          done
+          docker logs vqa
+          exit 1

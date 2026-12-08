@@ -1,0 +1,65 @@
+{
+ "model": "ViT-B-16-SigLIP2:webli",
+ "cpu": "Intel Core i3-14100 (4 cores)",
+ "threads": 4,
+ "engines": [
+  {
+   "engine": "pytorch_fp32",
+   "images_per_s_batch32": 7.4,
+   "latency_ms_batch1": 153.1,
+   "cosine_vs_pytorch_mean": 1.0,
+   "cosine_vs_pytorch_min": 1.0
+  },
+  {
+   "engine": "onnxruntime_fp32",
+   "images_per_s_batch32": 7.8,
+   "latency_ms_batch1": 129.1,
+   "cosine_vs_pytorch_mean": 1.0,
+   "cosine_vs_pytorch_min": 1.0
+  },
+  {
+   "engine": "onnxruntime_int8_naive",
+   "images_per_s_batch32": 16.2,
+   "latency_ms_batch1": 58.9,
+   "cosine_vs_pytorch_mean": 0.72177,
+   "cosine_vs_pytorch_min": 0.58786
+  },
+  {
+   "engine": "onnxruntime_int8_fc2_fp32",
+   "images_per_s_batch32": 11.4,
+   "latency_ms_batch1": 86.7,
+   "cosine_vs_pytorch_mean": 0.98381,
+   "cosine_vs_pytorch_min": 0.88666
+  }
+ ],
+ "indexing_seconds": {
+  "frames": 1997,
+  "pytorch_fp32": 268.4,
+  "onnxruntime_int8_naive": 126.1,
+  "onnxruntime_int8_fc2_fp32": 175.5
+ },
+ "visual_search_62_queries": {
+  "pytorch_fp32": {
+   "n": 62,
+   "R@1": 77.4,
+   "R@5": 96.8,
+   "MRR": 0.864
+  },
+  "onnxruntime_int8_naive": {
+   "n": 62,
+   "R@1": 33.9,
+   "R@5": 72.6,
+   "MRR": 0.491
+  },
+  "onnxruntime_int8_fc2_fp32": {
+   "n": 62,
+   "R@1": 75.8,
+   "R@5": 98.4,
+   "MRR": 0.848
+  }
+ },
+ "model_size_mb": {
+  "fp32": 371.7,
+  "int8": 179.4
+ }
+}

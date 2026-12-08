@@ -1,0 +1,245 @@
+[
+ {
+  "model": "ViT-B-32-quickgelu:openai",
+  "mode": "visual",
+  "query_type": "all",
+  "n": 75,
+  "R@1": 52.0,
+  "R@5": 76.0,
+  "MRR": 0.625
+ },
+ {
+  "model": "ViT-B-32-quickgelu:openai",
+  "mode": "visual",
+  "query_type": "visual",
+  "n": 62,
+  "R@1": 61.3,
+  "R@5": 87.1,
+  "MRR": 0.724
+ },
+ {
+  "model": "ViT-B-32-quickgelu:openai",
+  "mode": "visual",
+  "query_type": "speech",
+  "n": 13,
+  "R@1": 7.7,
+  "R@5": 23.1,
+  "MRR": 0.154
+ },
+ {
+  "model": "ViT-B-32-quickgelu:openai",
+  "mode": "speech",
+  "query_type": "all",
+  "n": 75,
+  "R@1": 9.3,
+  "R@5": 16.0,
+  "MRR": 0.12
+ },
+ {
+  "model": "ViT-B-32-quickgelu:openai",
+  "mode": "speech",
+  "query_type": "visual",
+  "n": 62,
+  "R@1": 1.6,
+  "R@5": 4.8,
+  "MRR": 0.03
+ },
+ {
+  "model": "ViT-B-32-quickgelu:openai",
+  "mode": "speech",
+  "query_type": "speech",
+  "n": 13,
+  "R@1": 46.2,
+  "R@5": 69.2,
+  "MRR": 0.554
+ },
+ {
+  "model": "ViT-B-32-quickgelu:openai",
+  "mode": "hybrid",
+  "query_type": "all",
+  "n": 75,
+  "R@1": 44.0,
+  "R@5": 81.3,
+  "MRR": 0.593
+ },
+ {
+  "model": "ViT-B-32-quickgelu:openai",
+  "mode": "hybrid",
+  "query_type": "visual",
+  "n": 62,
+  "R@1": 48.4,
+  "R@5": 87.1,
+  "MRR": 0.637
+ },
+ {
+  "model": "ViT-B-32-quickgelu:openai",
+  "mode": "hybrid",
+  "query_type": "speech",
+  "n": 13,
+  "R@1": 23.1,
+  "R@5": 53.8,
+  "MRR": 0.385
+ },
+ {
+  "model": "ViT-B-16-SigLIP:webli",
+  "mode": "visual",
+  "query_type": "all",
+  "n": 75,
+  "R@1": 60.0,
+  "R@5": 82.7,
+  "MRR": 0.705
+ },
+ {
+  "model": "ViT-B-16-SigLIP:webli",
+  "mode": "visual",
+  "query_type": "visual",
+  "n": 62,
+  "R@1": 72.6,
+  "R@5": 95.2,
+  "MRR": 0.824
+ },
+ {
+  "model": "ViT-B-16-SigLIP:webli",
+  "mode": "visual",
+  "query_type": "speech",
+  "n": 13,
+  "R@1": 0.0,
+  "R@5": 23.1,
+  "MRR": 0.135
+ },
+ {
+  "model": "ViT-B-16-SigLIP:webli",
+  "mode": "speech",
+  "query_type": "all",
+  "n": 75,
+  "R@1": 9.3,
+  "R@5": 16.0,
+  "MRR": 0.12
+ },
+ {
+  "model": "ViT-B-16-SigLIP:webli",
+  "mode": "speech",
+  "query_type": "visual",
+  "n": 62,
+  "R@1": 1.6,
+  "R@5": 4.8,
+  "MRR": 0.03
+ },
+ {
+  "model": "ViT-B-16-SigLIP:webli",
+  "mode": "speech",
+  "query_type": "speech",
+  "n": 13,
+  "R@1": 46.2,
+  "R@5": 69.2,
+  "MRR": 0.554
+ },
+ {
+  "model": "ViT-B-16-SigLIP:webli",
+  "mode": "hybrid",
+  "query_type": "all",
+  "n": 75,
+  "R@1": 58.7,
+  "R@5": 89.3,
+  "MRR": 0.718
+ },
+ {
+  "model": "ViT-B-16-SigLIP:webli",
+  "mode": "hybrid",
+  "query_type": "visual",
+  "n": 62,
+  "R@1": 62.9,
+  "R@5": 93.5,
+  "MRR": 0.759
+ },
+ {
+  "model": "ViT-B-16-SigLIP:webli",
+  "mode": "hybrid",
+  "query_type": "speech",
+  "n": 13,
+  "R@1": 38.5,
+  "R@5": 69.2,
+  "MRR": 0.521
+ },
+ {
+  "model": "ViT-B-16-SigLIP2:webli",
+  "mode": "visual",
+  "query_type": "all",
+  "n": 75,
+  "R@1": 66.7,
+  "R@5": 85.3,
+  "MRR": 0.752
+ },
+ {
+  "model": "ViT-B-16-SigLIP2:webli",
+  "mode": "visual",
+  "query_type": "visual",
+  "n": 62,
+  "R@1": 77.4,
+  "R@5": 96.8,
+  "MRR": 0.864
+ },
+ {
+  "model": "ViT-B-16-SigLIP2:webli",
+  "mode": "visual",
+  "query_type": "speech",
+  "n": 13,
+  "R@1": 15.4,
+  "R@5": 30.8,
+  "MRR": 0.218
+ },
+ {
+  "model": "ViT-B-16-SigLIP2:webli",
+  "mode": "speech",
+  "query_type": "all",
+  "n": 75,
+  "R@1": 9.3,
+  "R@5": 16.0,
+  "MRR": 0.12
+ },
+ {
+  "model": "ViT-B-16-SigLIP2:webli",
+  "mode": "speech",
+  "query_type": "visual",
+  "n": 62,
+  "R@1": 1.6,
+  "R@5": 4.8,
+  "MRR": 0.03
+ },
+ {
+  "model": "ViT-B-16-SigLIP2:webli",
+  "mode": "speech",
+  "query_type": "speech",
+  "n": 13,
+  "R@1": 46.2,
+  "R@5": 69.2,
+  "MRR": 0.554
+ },
+ {
+  "model": "ViT-B-16-SigLIP2:webli",
+  "mode": "hybrid",
+  "query_type": "all",
+  "n": 75,
+  "R@1": 54.7,
+  "R@5": 90.7,
+  "MRR": 0.706
+ },
+ {
+  "model": "ViT-B-16-SigLIP2:webli",
+  "mode": "hybrid",
+  "query_type": "visual",
+  "n": 62,
+  "R@1": 59.7,
+  "R@5": 96.8,
+  "MRR": 0.761
+ },
+ {
+  "model": "ViT-B-16-SigLIP2:webli",
+  "mode": "hybrid",
+  "query_type": "speech",
+  "n": 13,
+  "R@1": 30.8,
+  "R@5": 61.5,
+  "MRR": 0.442
+ }
+]

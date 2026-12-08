@@ -1,0 +1,74 @@
+[
+ {
+  "variant": "all MatMul (default)",
+  "quantized_matmuls": 79,
+  "images_per_s_batch32": 16.4,
+  "cosine_mean": 0.7281,
+  "cosine_min": 0.5945,
+  "file": "sweep_0.onnx"
+ },
+ {
+  "variant": "all MatMul, per-channel",
+  "quantized_matmuls": 79,
+  "images_per_s_batch32": 16.5,
+  "cosine_mean": 0.7443,
+  "cosine_min": 0.6136,
+  "file": "sweep_1.onnx"
+ },
+ {
+  "variant": "weights only, per-channel",
+  "quantized_matmuls": 55,
+  "images_per_s_batch32": 16.2,
+  "cosine_mean": 0.7443,
+  "cosine_min": 0.6136,
+  "file": "sweep_2.onnx"
+ },
+ {
+  "variant": "weights only, per-channel, fp32 pooling head",
+  "quantized_matmuls": 48,
+  "images_per_s_batch32": 15.9,
+  "cosine_mean": 0.7445,
+  "cosine_min": 0.6131,
+  "file": "sweep_3.onnx"
+ },
+ {
+  "variant": "MLP layers only, per-channel",
+  "quantized_matmuls": 24,
+  "images_per_s_batch32": 12.9,
+  "cosine_mean": 0.7507,
+  "cosine_min": 0.6251,
+  "file": "sweep_4.onnx"
+ },
+ {
+  "variant": "weights only, per-channel, fp32 fc2",
+  "quantized_matmuls": 43,
+  "images_per_s_batch32": 11.5,
+  "cosine_mean": 0.9825,
+  "cosine_min": 0.9367,
+  "file": "sweep_5.onnx"
+ },
+ {
+  "variant": "weight-only int8, fp32 compute",
+  "quantized_matmuls": 53,
+  "images_per_s_batch32": 7.1,
+  "cosine_mean": 0.9998,
+  "cosine_min": 0.9995,
+  "file": "sweep_6.onnx"
+ },
+ {
+  "variant": "weight-only int4, fp32 compute",
+  "quantized_matmuls": 53,
+  "images_per_s_batch32": 8.5,
+  "cosine_mean": 0.9503,
+  "cosine_min": 0.9171,
+  "file": "sweep_7.onnx"
+ },
+ {
+  "variant": "weight-only int8, int8 compute",
+  "quantized_matmuls": 53,
+  "images_per_s_batch32": 7.2,
+  "cosine_mean": 0.9995,
+  "cosine_min": 0.9985,
+  "file": "sweep_8.onnx"
+ }
+]

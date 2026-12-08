@@ -1,0 +1,47 @@
+[
+ {
+  "model": "small.en",
+  "vad": true,
+  "wer": 40.6,
+  "cpu_s": 20.7,
+  "segments": 40,
+  "segments_over_10s": 2,
+  "median_len_s": 1.7
+ },
+ {
+  "model": "small.en",
+  "vad": false,
+  "wer": 34.3,
+  "cpu_s": 65.7,
+  "segments": 79,
+  "segments_over_10s": 1,
+  "median_len_s": 1.6
+ },
+ {
+  "model": "medium.en",
+  "vad": true,
+  "wer": 37.0,
+  "cpu_s": 149.3,
+  "segments": 57,
+  "segments_over_10s": 0,
+  "median_len_s": 1.2
+ },
+ {
+  "model": "large-v3-turbo",
+  "vad": true,
+  "wer": 34.3,
+  "cpu_s": 165.0,
+  "segments": 44,
+  "segments_over_10s": 3,
+  "median_len_s": 1.9
+ },
+ {
+  "model": "large-v3-turbo",
+  "vad": false,
+  "wer": 53.7,
+  "cpu_s": 299.3,
+  "segments": 109,
+  "segments_over_10s": 4,
+  "median_len_s": 1.3
+ }
+]

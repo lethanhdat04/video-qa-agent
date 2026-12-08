@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Search & QA</title>
+<style>
+  :root { --bg: #f7f7f5; --fg: #1d1d1b; --muted: #6b6b66; --card: #fff; --line: #e2e2dd; --accent: #2f6f4f; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161615; --fg: #ececea; --muted: #a0a09a; --card: #1f1f1d; --line: #33332f; --accent: #7cc49c; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+  main { max-width: 1100px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+  h1 { font-size: 20px; margin: 0 0 4px; grid-column: 1 / -1; }
+  video { width: 100%; border-radius: 6px; background: #000; }
+  form { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+  input[type=text] { flex: 1; min-width: 180px; padding: 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--fg); }
+  select, button { padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--fg); }
+  button { background: var(--accent); color: var(--bg); border: none; cursor: pointer; }
+  .hit { display: flex; gap: 10px; padding: 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); margin-bottom: 8px; cursor: pointer; }
+  .hit img { width: 140px; border-radius: 4px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  pre { white-space: pre-wrap; background: var(--card); border: 1px solid var(--line); padding: 10px; border-radius: 6px; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Video Search &amp; QA</h1>
+  <section>
+    <select id="video"></select>
+    <video id="player" controls></video>
+    <form id="ask">
+      <input type="text" id="question" placeholder="Ask about the video…">
+      <select id="system"><option>agent</option><option>baseline</option></select>
+      <button>Ask</button>
+    </form>
+    <div id="answer"></div>
+  </section>
+  <section>
+    <form id="search">
+      <input type="text" id="q" placeholder="Search, e.g. a robot hand">
+      <select id="mode"><option>hybrid</option><option>visual</option><option>speech</option></select>
+      <button>Search</button>
+    </form>
+    <div id="hits"></div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const seek = (t) => { $("player").currentTime = t; $("player").play(); };
+const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+
+async function loadVideos() {
+  const vids = await (await fetch("/api/videos")).json();
+  $("video").innerHTML = vids.map((v) => `<option value="${v.id}">${v.id} (${fmt(v.duration)})</option>`).join("");
+  $("video").onchange = () => { $("player").src = `/media/${$("video").value}`; $("hits").innerHTML = ""; };
+  $("video").onchange();
+}
+
+$("search").onsubmit = async (e) => {
+  e.preventDefault();
+  const params = new URLSearchParams({ video: $("video").value, q: $("q").value, mode: $("mode").value });
+  const hits = await (await fetch(`/api/search?${params}`)).json();
+  $("hits").innerHTML = hits.map((h) => `
+    <div class="hit" onclick="seek(${h.start})">
+      <img src="${h.frame_url}" alt="">
+      <div><b>${fmt(h.start)}–${fmt(h.end)}</b> <span class="muted">${h.sources.join(" + ")} · ${h.score}</span>
+      <div class="muted">${esc(h.transcript || "")}</div></div>
+    </div>`).join("") || "<p class='muted'>No results.</p>";
+};
+
+$("ask").onsubmit = async (e) => {
+  e.preventDefault();
+  $("answer").innerHTML = "<p class='muted'>Thinking…</p>";
+  const res = await (await fetch("/api/ask", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ video: $("video").value, question: $("question").value, system: $("system").value }),
+  })).json();
+  const ev = res.evidence.map((s) => `<a href="#" onclick="seek(${s.start});return false">${fmt(s.start)}–${fmt(s.end)}</a>`).join(", ");
+  const steps = res.trace.map((t) => `${t.tool}(${JSON.stringify(t.input)})`).join("\n");
+  $("answer").innerHTML = `<p><b>${esc(res.answer)}</b></p><p class="muted">Evidence: ${ev || "none"} ·
+    ${res.usage.calls} LLM calls · $${res.usage.cost_usd}</p>${steps ? `<pre>${esc(steps)}</pre>` : ""}`;
+};
+
+loadVideos();
+</script>
+</body>
+</html>

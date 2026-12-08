@@ -1,0 +1,23 @@
+# CPU-only PyTorch
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+torchvision==0.29.2+cpu
+open_clip_torch==4.2.2
+transformers==4.57.6        # tokenizer for SigLIP / SigLIP 2; 5.x needs huggingface-hub>=2, fastembed needs <2
+huggingface-hub==0.36.2
+sentencepiece==0.2.3
+protobuf==7.36.2
+opencv-python-headless==5.1.0.95
+pillow==13.0.0
+numpy==2.5.4
+av==19.0.2
+faster-whisper==1.2.1
+fastembed==0.9.1
+onnx==1.23.2                # ONNX export of the image encoder (eval/onnx_bench.py)
+rank-bm25==0.2.2
+anthropic==2.16.0
+python-dotenv==1.2.4
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+tqdm==4.70.1
+pytest==9.2.0
